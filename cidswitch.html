@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Klass- och ID-bytare</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color-scheme: light dark;
+      --bg: #f5f7fa;
+      --panel: #fff;
+      --text: #17202a;
+      --muted: #526170;
+      --border: #9aa8b5;
+      --accent: #0759b8;
+      --accent-hover: #06458e;
+      --focus: #b54708;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111820;
+        --panel: #1c2732;
+        --text: #f2f5f8;
+        --muted: #c2cbd4;
+        --border: #667687;
+        --accent: #8bbcff;
+        --accent-hover: #b3d2ff;
+        --focus: #ffca8a;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    button,
+    textarea,
+    input {
+      font: inherit;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--accent);
+      border-radius: 0.5rem;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    button.secondary {
+      background: var(--panel);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    header,
+    main,
+    footer {
+      width: min(100% - 2rem, 1100px);
+      margin-inline: auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1rem;
+    }
+
+    main {
+      padding-block: 1rem 3rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+
+    p {
+      max-width: 75ch;
+    }
+
+    .panel {
+      margin-block: 1rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      background: var(--panel);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      flex: 1 1 300px;
+      min-width: 0;
+      gap: 0.5rem;
+    }
+
+    .field label,
+    legend {
+      font-weight: 700;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 16rem;
+      padding: 0.75rem;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      background: var(--panel);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.875rem;
+      tab-size: 2;
+    }
+
+    .output textarea {
+      min-height: 18rem;
+    }
+
+    .settings-group {
+      display: grid;
+      gap: 0.375rem;
+    }
+
+    input[type="number"] {
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 0.375rem;
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 1rem;
+    }
+
+    fieldset {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+    }
+
+    .checkboxes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    .checkboxes label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .live-message {
+      min-height: 1.5rem;
+      font-weight: 600;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .mapping {
+      overflow-wrap: anywhere;
+    }
+
+    .mapping ul {
+      padding-left: 1.5rem;
+    }
+
+    .mobile-menu-button {
+      display: none;
+    }
+
+    .desktop-nav {
+      display: flex;
+      gap: 1rem;
+    }
+
+    #mobile-menu {
+      position: fixed;
+      inset: 0 0 0 auto;
+      width: min(22rem, 90vw);
+      height: 100dvh;
+      padding: 1.25rem;
+      border: 0;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55);
+    }
+
+    #mobile-menu:popover-open {
+      display: block;
+    }
+
+    #mobile-menu nav {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    #mobile-menu a {
+      font-size: 1.125rem;
+    }
+
+    footer {
+      padding-block: 1rem 2rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .desktop-nav {
+        display: none;
+      }
+
+      .mobile-menu-button {
+        display: inline-block;
+      }
+
+      .field {
+        flex-basis: 100%;
+      }
+
+      textarea {
+        min-height: 13rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Klass- och ID-bytare</h1>
+    <nav class="desktop-nav" aria-label="Huvudmeny">
+      <a href="#input">Indata</a>
+      <a href="#settings">Inställningar</a>
+      <a href="#output">Resultat</a>
+    </nav>
+    <button class="mobile-menu-button" type="button" popovertarget="mobile-menu" aria-label="Öppna meny">Meny</button>
+  </header>
+
+  <div id="mobile-menu" popover="auto" aria-label="Mobilmeny">
+    <button class="secondary" type="button" popovertarget="mobile-menu" popovertargetaction="hide">Stäng meny</button>
+    <nav aria-label="Mobilmeny">
+      <a href="#input">Indata</a>
+      <a href="#settings">Inställningar</a>
+      <a href="#output">Resultat</a>
+    </nav>
+  </div>
+
+  <main>
+    <p>Klistra in CSS, HTML och JavaScript. Verktyget byter klassnamn och ID:n och uppdaterar identifierade referenser i koden.</p>
+
+    <section id="input" class="panel" aria-labelledby="input-title">
+      <h2 id="input-title">Indata</h2>
+      <div class="row">
+        <div class="field">
+          <label for="css-input">CSS-kod</label>
+          <textarea id="css-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="field">
+          <label for="html-input">HTML-kod</label>
+          <textarea id="html-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+        <div class="field">
+          <label for="js-input">JavaScript-kod</label>
+          <textarea id="js-input" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings" class="panel" aria-labelledby="settings-title">
+      <h2 id="settings-title">Inställningar för nya namn</h2>
+      <div class="settings-row">
+        <div class="settings-group">
+          <label for="length">Längd</label>
+          <input id="length" type="number" min="1" max="64" value="12">
+        </div>
+        <fieldset>
+          <legend>Tecken som får användas</legend>
+          <div class="checkboxes">
+            <label><input id="use-lower" type="checkbox" checked> a–z</label>
+            <label><input id="use-upper" type="checkbox"> A–Z</label>
+            <label><input id="use-digits" type="checkbox"> 0–9</label>
+          </div>
+        </fieldset>
+        <button id="run" type="button">Generera nya namn</button>
+        <button id="download" class="secondary" type="button" disabled>Ladda ner ZIP</button>
+      </div>
+      <p id="size-report" class="live-message" aria-live="polite">Textstorlek: 0 byte totalt</p>
+      <p class="muted">Storleken visar indatatextens uppskattade UTF-8-storlek. Webbläsaren ger inte sidan ett tillförlitligt värde för tillgängligt ledigt RAM.</p>
+      <p class="muted">Dynamiskt konstruerade klassnamn och ID:n kan kräva manuell kontroll.</p>
+      <p id="status" class="live-message" role="status" aria-live="polite"></p>
+      <div id="mapping" class="mapping" aria-live="polite"></div>
+    </section>
+
+    <section id="output" class="panel" aria-labelledby="output-title">
+      <h2 id="output-title">Uppdaterad kod</h2>
+      <div class="row output">
+        <div class="field">
+          <label for="css-output">Uppdaterad CSS</label>
+          <textarea id="css-output" readonly spellcheck="false"></textarea>
+          <div class="copy-row">
+            <button class="secondary copy-button" type="button" data-copy="css-output" disabled>Kopiera CSS</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="html-output">Uppdaterad HTML</label>
+          <textarea id="html-output" readonly spellcheck="false"></textarea>
+          <div class="copy-row">
+            <button class="secondary copy-button" type="button" data-copy="html-output" disabled>Kopiera HTML</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="js-output">Uppdaterad JavaScript</label>
+          <textarea id="js-output" readonly spellcheck="false"></textarea>
+          <div class="copy-row">
+            <button class="secondary copy-button" type="button" data-copy="js-output" disabled>Kopiera JavaScript</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Granska resultatet och testa det i projektet innan du använder det.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script type="module">
+    import postcss from "https://esm.sh/postcss@8.5.6";
+    import selectorParser from "https://esm.sh/postcss-selector-parser@7.1.0";
+    import { parse as parseJavaScript } from "https://esm.sh/@babel/parser@7.27.5";
+
+    const cssInput = document.querySelector("#css-input");
+    const htmlInput = document.querySelector("#html-input");
+    const jsInput = document.querySelector("#js-input");
+    const sizeReport = document.querySelector("#size-report");
+    const status = document.querySelector("#status");
+    const mappingOutput = document.querySelector("#mapping");
+    const runButton = document.querySelector("#run");
+    const downloadButton = document.querySelector("#download");
+    const copyButtons = [...document.querySelectorAll(".copy-button")];
+    let generated = null;
+
+    function byteLength(text) {
+      return new TextEncoder().encode(text).length;
+    }
+
+    function formatBytes(bytes) {
+      if (bytes < 1024) return bytes + " byte";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KiB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MiB";
+    }
+
+    function updateSize() {
+      const total =
+        byteLength(cssInput.value) +
+        byteLength(htmlInput.value) +
+        byteLength(jsInput.value);
+
+      sizeReport.textContent = "Textstorlek: " + formatBytes(total) + " totalt";
+    }
+
+    [cssInput, htmlInput, jsInput].forEach(field => {
+      field.addEventListener("input", updateSize);
+    });
+
+    function randomName(chars, length, used) {
+      const values = new Uint32Array(length);
+      let name;
+
+      do {
+        crypto.getRandomValues(values);
+        name = Array.from(values, value => chars[value % chars.length]).join("");
+      } while (used.has(name));
+
+      used.add(name);
+      return name;
+    }
+
+    function createMap(names, chars, length, used) {
+      const map = new Map();
+
+      for (const oldName of names) {
+        let newName;
+
+        do {
+          newName = randomName(chars, length, used);
+        } while (newName === oldName);
+
+        map.set(oldName, newName);
+      }
+
+      return map;
+    }
+
+    function parseHtml(html) {
+      return new DOMParser().parseFromString(html, "text/html");
+    }
+
+    function collectHtmlNames(html) {
+      const doc = parseHtml(html);
+      const classes = new Set();
+      const ids = new Set();
+
+      doc.querySelectorAll("[class]").forEach(element => {
+        element.classList.forEach(name => classes.add(name));
+      });
+
+      doc.querySelectorAll("[id]").forEach(element => {
+        if (element.id) ids.add(element.id);
+      });
+
+      return { classes, ids };
+    }
+
+    function collectCssNames(css) {
+      const root = postcss.parse(css);
+      const classes = new Set();
+      const ids = new Set();
+
+      root.walkRules(rule => {
+        selectorParser(selectors => {
+          selectors.walkClasses(node => classes.add(node.value));
+          selectors.walkIds(node => ids.add(node.value));
+        }).processSync(rule.selector);
+      });
+
+      return { classes, ids };
+    }
+
+    function rewriteCss(css, classMap, idMap) {
+      const root = postcss.parse(css);
+
+      root.walkRules(rule => {
+        rule.selector = selectorParser(selectors => {
+          selectors.walkClasses(node => {
+            if (classMap.has(node.value)) {
+              node.value = classMap.get(node.value);
+            }
+          });
+
+          selectors.walkIds(node => {
+            if (idMap.has(node.value)) {
+              node.value = idMap.get(node.value);
+            }
+          });
+        }).processSync(rule.selector);
+      });
+
+      return root.toString();
+    }
+
+    function rewriteHtml(html, classMap, idMap) {
+      const doc = parseHtml(html);
+
+      doc.querySelectorAll("[class]").forEach(element => {
+        element.classList.forEach(oldName => {
+          if (classMap.has(oldName)) {
+            element.classList.replace(oldName, classMap.get(oldName));
+          }
+        });
+      });
+
+      doc.querySelectorAll("[id]").forEach(element => {
+        if (idMap.has(element.id)) {
+          element.id = idMap.get(element.id);
+        }
+      });
+
+      const idTokenAttributes = [
+        "for",
+        "aria-labelledby",
+        "aria-describedby",
+        "aria-controls",
+        "aria-owns",
+        "aria-activedescendant",
+        "headers",
+        "list",
+        "form"
+      ];
+
+      doc.querySelectorAll("*").forEach(element => {
+        for (const attribute of idTokenAttributes) {
+          if (!element.hasAttribute(attribute)) continue;
+
+          const value = element.getAttribute(attribute);
+          const updated = value
+            .split(/\s+/)
+            .map(token => idMap.get(token) ?? token)
+            .join(" ");
+
+          element.setAttribute(attribute, updated);
+        }
+
+        for (const attribute of ["href", "xlink:href"]) {
+          if (!element.hasAttribute(attribute)) continue;
+
+          const value = element.getAttribute(attribute);
+
+          if (value.startsWith("#")) {
+            const oldId = value.slice(1);
+            if (idMap.has(oldId)) {
+              element.setAttribute(attribute, "#" + idMap.get(oldId));
+            }
+          }
+        }
+      });
+
+      return "<!doctype html>\n" + doc.documentElement.outerHTML;
+    }
+
+    function isStringLiteral(node) {
+      return node &&
+        (node.type === "StringLiteral" ||
+          (node.type === "TemplateLiteral" && node.expressions.length === 0));
+    }
+
+    function getStringValue(node) {
+      if (node.type === "StringLiteral") return node.value;
+      if (node.type === "TemplateLiteral") return node.quasis[0].value.cooked;
+      return null;
+    }
+
+    function getMethodName(node) {
+      if (!node || node.type !== "MemberExpression") return null;
+      if (!node.computed && node.property.type === "Identifier") {
+        return node.property.name;
+      }
+      if (node.computed && isStringLiteral(node.property)) {
+        return getStringValue(node.property);
+      }
+      return null;
+    }
+
+    function rewriteSelectorText(selector, classMap, idMap) {
+      return selectorParser(selectors => {
+        selectors.walkClasses(node => {
+          if (classMap.has(node.value)) {
+            node.value = classMap.get(node.value);
+          }
+        });
+
+        selectors.walkIds(node => {
+          if (idMap.has(node.value)) {
+            node.value = idMap.get(node.value);
+          }
+        });
+      }).processSync(selector);
+    }
+
+    function rewriteJavaScript(source, classMap, idMap) {
+      const ast = parseJavaScript(source, {
+        sourceType: "unambiguous",
+        plugins: ["jsx", "typescript"],
+        allowAwaitOutsideFunction: true,
+        allowReturnOutsideFunction: true
+      });
+      const replacements = [];
+
+      function addReplacement(node, value) {
+        if (!node || !isStringLiteral(node)) return;
+
+        const start = node.start;
+        const end = node.end;
+        const quote = source[start];
+
+        let replacement;
+
+        if (node.type === "TemplateLiteral") {
+          replacement = "`" + String(value).replace(/[`\\]/g, "\\$&") + "`";
+        } else if (quote === "'") {
+          replacement = "'" + String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\n/g, "\\n").replace(/\r/g, "\\r") + "'";
+        } else {
+          replacement = JSON.stringify(String(value));
+        }
+
+        replacements.push({ start, end, replacement });
+      }
+
+      function walk(node) {
+        if (!node || typeof node !== "object") return;
+
+        if (node.type === "CallExpression" || node.type === "OptionalCallExpression") {
+          const method = getMethodName(node.callee);
+          const args = node.arguments;
+          const first = args[0];
+
+          if (isStringLiteral(first)) {
+            const value = getStringValue(first);
+
+            if (method === "getElementById" && idMap.has(value)) {
+              addReplacement(first, idMap.get(value));
+            } else if (method === "getElementsByClassName") {
+              const updated = value
+                .split(/\s+/)
+                .map(name => classMap.get(name) ?? name)
+                .join(" ");
+              if (updated !== value) addReplacement(first, updated);
+            } else if (["add", "remove", "toggle", "contains"].includes(method)) {
+              if (classMap.has(value)) addReplacement(first, classMap.get(value));
+            } else if (["querySelector", "querySelectorAll", "matches", "closest"].includes(method)) {
+              try {
+                const updated = rewriteSelectorText(value, classMap, idMap);
+                if (updated !== value) addReplacement(first, updated);
+              } catch {
+                status.textContent = "En JavaScript-selektor kunde inte tolkas och lämnades oförändrad.";
+              }
+            }
+          }
+        }
+
+        for (const [key, value] of Object.entries(node)) {
+          if (key === "loc" || key === "start" || key === "end" || key === "extra") continue;
+
+          if (Array.isArray(value)) {
+            value.forEach(child => {
+              if (child && typeof child.type === "string") walk(child);
+            });
+          } else if (value && typeof value.type === "string") {
+            walk(value);
+          }
+        }
+      }
+
+      walk(ast);
+
+      replacements.sort((a, b) => b.start - a.start);
+
+      let output = source;
+      for (const item of replacements) {
+        output = output.slice(0, item.start) + item.replacement + output.slice(item.end);
+      }
+
+      return output;
+    }
+
+    function renderMapping(classMap, idMap) {
+      mappingOutput.replaceChildren();
+
+      if (!classMap.size && !idMap.size) {
+        mappingOutput.textContent = "Inga klassnamn eller ID:n hittades.";
+        return;
+      }
+
+      if (classMap.size) {
+        const label = document.createElement("p");
+        label.textContent = "Klassnamn som byttes:";
+        const list = document.createElement("ul");
+
+        for (const [oldName, newName] of classMap) {
+          const item = document.createElement("li");
+          item.textContent = oldName + " → " + newName;
+          list.append(item);
+        }
+
+        mappingOutput.append(label, list);
+      }
+
+      if (idMap.size) {
+        const label = document.createElement("p");
+        label.textContent = "ID:n som byttes:";
+        const list = document.createElement("ul");
+
+        for (const [oldName, newName] of idMap) {
+          const item = document.createElement("li");
+          item.textContent = oldName + " → " + newName;
+          list.append(item);
+        }
+
+        mappingOutput.append(label, list);
+      }
+    }
+
+    runButton.addEventListener("click", () => {
+      status.textContent = "";
+
+      const chars =
+        (document.querySelector("#use-lower").checked ? "abcdefghijklmnopqrstuvwxyz" : "") +
+        (document.querySelector("#use-upper").checked ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "") +
+        (document.querySelector("#use-digits").checked ? "0123456789" : "");
+      const length = Number(document.querySelector("#length").value);
+
+      if (!chars) {
+        status.textContent = "Välj minst en teckengrupp.";
+        return;
+      }
+
+      if (!Number.isInteger(length) || length < 1 || length > 64) {
+        status.textContent = "Ange en längd mellan 1 och 64.";
+        return;
+      }
+
+      try {
+        const htmlNames = collectHtmlNames(htmlInput.value);
+        const cssNames = collectCssNames(cssInput.value);
+
+        const classes = new Set([...htmlNames.classes, ...cssNames.classes]);
+        const ids = new Set([...htmlNames.ids, ...cssNames.ids]);
+        const used = new Set();
+
+        const classMap = createMap(classes, chars, length, used);
+        const idMap = createMap(ids, chars, length, used);
+
+        const css = rewriteCss(cssInput.value, classMap, idMap);
+        const html = rewriteHtml(htmlInput.value, classMap, idMap);
+        const js = rewriteJavaScript(jsInput.value, classMap, idMap);
+
+        document.querySelector("#css-output").value = css;
+        document.querySelector("#html-output").value = html;
+        document.querySelector("#js-output").value = js;
+
+        generated = { css, html, js };
+        downloadButton.disabled = false;
+        copyButtons.forEach(button => {
+          button.disabled = false;
+        });
+
+        renderMapping(classMap, idMap);
+        status.textContent =
+          "Klart. " + classMap.size + " klassnamn och " + idMap.size + " ID:n behandlades.";
+      } catch (error) {
+        status.textContent = "Kunde inte bearbeta koden: " + error.message;
+        generated = null;
+        downloadButton.disabled = true;
+        copyButtons.forEach(button => {
+          button.disabled = true;
+        });
+      }
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+
+      const temporary = document.createElement("textarea");
+      temporary.value = text;
+      temporary.style.position = "fixed";
+      temporary.style.opacity = "0";
+      document.body.append(temporary);
+      temporary.select();
+
+      const copied = document.execCommand("copy");
+      temporary.remove();
+
+      if (!copied) {
+        throw new Error("Kopieringen misslyckades.");
+      }
+    }
+
+    copyButtons.forEach(button => {
+      button.addEventListener("click", async () => {
+        const field = document.getElementById(button.dataset.copy);
+        const originalText = button.textContent;
+
+        try {
+          await copyText(field.value);
+          button.textContent = "Kopierat!";
+          status.textContent = originalText.replace("Kopiera", "") + " kopierades.";
+        } catch {
+          status.textContent = "Kopieringen misslyckades. Markera och kopiera texten manuellt.";
+        }
+
+        window.setTimeout(() => {
+          button.textContent = originalText;
+        }, 1800);
+      });
+    });
+
+    downloadButton.addEventListener("click", async () => {
+      if (!generated) return;
+
+      if (!window.JSZip) {
+        status.textContent = "ZIP-biblioteket kunde inte laddas. Kontrollera internetanslutningen och försök igen.";
+        return;
+      }
+
+      try {
+        const zip = new JSZip();
+        zip.file("styles.css", generated.css);
+        zip.file("index.html", generated.html);
+        zip.file("script.js", generated.js);
+
+        const blob = await zip.generateAsync({ type: "blob" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "omskriven-kod.zip";
+        link.click();
+
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        status.textContent = "ZIP-filen har laddats ner.";
+      } catch {
+        status.textContent = "Det gick inte att skapa ZIP-filen.";
+      }
+    });
+
+    updateSize();
+  </script>
+</body>
+</html>
